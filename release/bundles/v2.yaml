@@ -1,5 +1,5 @@
 name: logix-ops-triage
-description: Candidate v2 — bổ sung luật priority/escalate và ví dụ để khắc phục priority yếu ở v1.
+description: Candidate v2 - bổ sung luật priority/escalate và ví dụ để khắc phục priority yếu ở v1.
 commit_message: v2 strengthen priority and escalate rules with examples
 model: logix-mini
 params:
