@@ -99,4 +99,4 @@
 ## 10. Tài liệu tham khảo
 
 - CHECKPOINTS.md, RUBRIC.md, SUBMISSION.md, Langfuse Google ADK cookbook
-- Công cụ AI: Cursor Agent — implement TODO, chạy CLI, sắp xếp evidence, soạn báo cáo theo số liệu local
+- Công cụ AI: Cursor Agent — Hỏi đáp về bài labs và hướng dẫn cách làm
