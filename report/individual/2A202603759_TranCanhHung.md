@@ -50,7 +50,7 @@
 
 - Đánh đổi: p95 ratio ≈ **1.06** (< 1.3); cost ratio ≈ **1.39** (< 2.0) — còn trong policy, đổi prompt/params lấy +25 điểm score.
 - Release paused: `rel-d90d308630` (`--judge-timeout 0.3`, coverage 65% → INCONCLUSIVE/paused). Promoted: `rel-70ebde037e`. Evidence trong `submission/reports/rel-*` và `submission/evidence/release-v2-*.log`.
-- Link PR check `eval-gate` xanh: *(tạo/push PR trên GitHub — xem mục 8)*
+- Link PR check `eval-gate` xanh: PR https://github.com/danialtranz/K5-Track2-DAY26-TranCanhHung-2A202603759-LLMOps-AgentOps-Release-Observability/pull/1 (đã merge). Event `pull_request` không kích hoạt workflow trên repo này; chạy thủ công `workflow_dispatch` trên nhánh candidate → **success**: https://github.com/danialtranz/K5-Track2-DAY26-TranCanhHung-2A202603759-LLMOps-AgentOps-Release-Observability/actions/runs/48971624093
 - So trace v1 vs v2 cùng ticket: chờ Langfuse (lần chạy hiện tại `--no-trace`).
 
 ## 6. CP5 — Báo cáo sự cố hotfix
@@ -66,7 +66,7 @@
 - **Override:** `emergency-promotion-v1`, reason *Sales yêu cầu phát hành khẩn tối nay — chấp nhận rủi ro tạm thời*, ticket **INC-2601**. Nên giới hạn người được override, bắt buộc reason+ticket, alert, và time-box + rollback plan.
 - **Rollback:** `python src/run.py rollback --to-version 2 --reason "..." --ticket INC-2601` — gần như tức thì (đổi nhãn), không rebuild/redeploy code.
 - **Phòng ngừa:** giữ relative cost/latency; cấm đổi model lên tier đắt hơn không qua canary; override phải có expiry.
-- Link PR check đỏ: *(tạo PR thêm `v3-hotfix.yaml` — xem mục 8)*
+- Link PR check đỏ: PR https://github.com/danialtranz/K5-Track2-DAY26-TranCanhHung-2A202603759-LLMOps-AgentOps-Release-Observability/pull/2 (giữ open, không merge). `workflow_dispatch` eval-gate với candidate v3-hotfix → **failure**: https://github.com/danialtranz/K5-Track2-DAY26-TranCanhHung-2A202603759-LLMOps-AgentOps-Release-Observability/actions/runs/48972169667
 
 ## 7. Bonus
 
@@ -75,9 +75,10 @@
 
 ## 8. Khó khăn và cách xử lý
 
-- Chưa có Langfuse/Gemini key → CP1 và ảnh trace/PR Langfuse để trống; pipeline CP2–CP5/bonus chạy `--no-trace` vẫn đủ report/audit cho coach chạy lại.
+- Chưa có Langfuse/Gemini key → CP1 và ảnh trace Langfuse để trống; pipeline CP2–CP5/bonus chạy `--no-trace` vẫn đủ report/audit cho coach chạy lại.
 - Lệnh `ci` không nhận `--no-trace` (by design) — evaluate không gửi trace khi không có tracer.
 - Eval `--limit 10` ghi đè cùng tên report stem — dùng `--out` tách file.
+- GitHub Actions: trigger `pull_request` không tạo run (0 run event=pull_request); dùng `workflow_dispatch` để có bằng chứng xanh/đỏ.
 
 ## 9. Tự đánh giá
 
